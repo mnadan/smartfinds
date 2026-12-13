@@ -74,7 +74,7 @@ function render(){
  const term=document.getElementById("search").value.trim().toLowerCase();
  const matches=items.filter(item=>(activeCategory==="All"||item.category===activeCategory)&&(!term||(item.name+" "+item.category+" "+item.desc).toLowerCase().includes(term)));
  const root=document.getElementById("products");
- root.innerHTML=matches.length?matches.map(item=>'<article class="product"><div class="emoji" aria-hidden="true">'+item.icon+'</div><div class="tag">'+item.category+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><a href="'+amazonSearch(item.query)+'" target="_blank" rel="sponsored nofollow noopener">Explore on Amazon.ca ↗</a></article>').join(""):'<div class="empty">No matches yet. Try another search or category.</div>';
+ root.innerHTML=matches.length?matches.map(item=>'<article class="product"><div class="emoji" aria-hidden="true">'+item.icon+'</div><div class="tag">'+item.category+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><a href="'+amazonSearch(item.query)+'" target="_blank" rel="sponsored nofollow noopener">Explore on Amazon.ca ↗</a><small style="display:block;margin-top:8px;color:#65736c">(paid link)</small></article>').join(""):'<div class="empty">No matches yet. Try another search or category.</div>';
 }
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filters").addEventListener("click",event=>{const button=event.target.closest("button[data-category]");if(!button)return;activeCategory=button.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();});
